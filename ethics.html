@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ethics &amp; Governance — AI in Indian Healthcare Hub</title>
+    <meta name="description" content="Governance framework covering the DPDP Act 2023, ICMR biomedical AI guidelines, algorithmic equity, ABDM interoperability, and an interactive readiness checklist. Equally credited to CMR School, Kundapally and Powered by Oroindia.com." />
+    <meta property="og:title" content="Ethics & Governance — AI in Indian Healthcare Hub" />
+    <meta property="og:description" content="Responsible clinical AI governance principles, accountability roles, and an interactive review checklist for Indian healthcare." />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-wordmark" href="index.html">AI in Indian Healthcare Hub</a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="index.html">Overview</a>
+          <a class="nav-link" href="use-cases.html">Use Cases</a>
+          <a class="nav-link" href="ethics.html" aria-current="page">Ethics</a>
+          <a class="nav-link" href="about.html">About</a>
+        </nav>
+
+        <div class="header-action">
+          <a class="btn btn-primary btn-sm" href="use-cases.html#matrix-explorer">Open Matrix</a>
+          <button
+            type="button"
+            class="menu-toggle"
+            data-menu-toggle
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            aria-label="Toggle navigation menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav" class="mobile-nav" data-mobile-nav>
+        <div class="mobile-nav-inner">
+          <a href="index.html">Overview</a>
+          <a href="use-cases.html">Use Cases</a>
+          <a href="ethics.html" aria-current="page">Ethics</a>
+          <a href="about.html">About</a>
+          <a class="btn btn-primary mobile-cta" href="use-cases.html#matrix-explorer">Open Matrix</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="page-header">
+        <div class="container">
+          <div class="page-header-grid">
+            <div>
+              <p class="kicker">
+                <span>Governance Monograph</span>
+                <span class="sep">&middot;</span>
+                <span>Responsible Clinical AI</span>
+              </p>
+              <h1 class="page-title">Ethics, consent, and oversight in Indian medical AI</h1>
+              <p class="lead" style="margin-top: 1rem;">
+                Clinical algorithms earn institutional trust only when privacy rights, demographic fairness,
+                interoperability, and explicit human accountability are embedded before deployment.
+              </p>
+            </div>
+            <p class="page-header-note">
+              This briefing outlines four core governance chapters alongside a local-storage readiness checklist
+              designed for hospital committees, educators, and technology teams evaluating AI workflows.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="ethics-hero-media">
+        <div class="container">
+          <div class="media-frame">
+            <img
+              src="assets/ethics-governance-review.jpg"
+              alt="Indian medical specialists and policy advisors seated around a pale teak conference table reviewing printed clinical documentation"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <p class="media-caption">
+            Fig. 1 &mdash; Institutional ethics review committees anchor responsible procurement, local validation, and post-deployment drift monitoring across hospitals and public health programs.
+          </p>
+        </div>
+      </section>
+
+      <!-- Long-form Editorial Chapters + Sticky Margin Index -->
+      <section class="section">
+        <div class="container">
+          <div class="editorial-grid">
+            <div class="editorial-body">
+              <article class="editorial-chapter" id="chapter-dpdp">
+                <p class="kicker">01. Privacy &amp; Consent</p>
+                <h2>Digital Personal Data Protection Act 2023 &amp; multilingual consent</h2>
+                <p class="prose">
+                  Healthcare datasets frequently carry deeply sensitive imaging, voice recordings, diagnostic
+                  histories, and demographic details. Under India’s Digital Personal Data Protection (DPDP) Act 2023,
+                  data fiduciaries must articulate clear, specific purposes and collect only the minimal data needed
+                  to deliver care or validated research.
+                </p>
+                <p class="prose">
+                  In practice across rural and urban clinics, dense English consent PDFs fail patients. Ethical
+                  deployments deliver plain-language, audio-assisted consent prompts in the patient’s preferred
+                  regional language, clearly explaining whether an AI tool assists the clinician and allowing opt-out
+                  without compromising routine medical care.
+                </p>
+                <div class="chapter-callout">
+                  <strong>Key Safeguard:</strong> Keep secondary model training separate from routine patient care
+                  consent. Patients visiting a clinic for a chest X-ray or ECG should never face bundled, silent
+                  reuse of their scans for commercial dataset expansion.
+                </div>
+              </article>
+
+              <article class="editorial-chapter" id="chapter-icmr">
+                <p class="kicker">02. Clinical Validation</p>
+                <h2>ICMR Ethical Guidelines for AI in Biomedical Research</h2>
+                <p class="prose">
+                  The Indian Council of Medical Research (ICMR) guidelines emphasise autonomy, safety, risk
+                  minimisation, accountability, and data quality across the lifecycle of biomedical AI. A core tenet is
+                  that assistive software must augment—never silently replace—licensed clinical judgement.
+                </p>
+                <p class="prose">
+                  Validation benchmarks must mirror the exact environment where the tool will run. An imaging model
+                  tuned on pristine tertiary hospital scanners may lose sensitivity when confronted with portable field
+                  X-ray units, humid optics, variable lighting, or multi-morbid outpatient populations.
+                </p>
+                <p class="prose">
+                  Institutions should document known failure boundaries, establish escalation workflows for unreadable
+                  or uncertain inputs, and schedule periodic retrospective audits to catch performance drift over time.
+                </p>
+              </article>
+
+              <article class="editorial-chapter" id="chapter-equity">
+                <p class="kicker">03. Fairness &amp; Access</p>
+                <h2>Algorithmic bias, demographic diversity, and the urban–rural divide</h2>
+                <p class="prose">
+                  India’s population spans extraordinary genetic, linguistic, socioeconomic, and epidemiological
+                  diversity. Training cohorts skewed heavily toward urban private hospitals risk under-serving rural
+                  patients, women, older adults, and regional language speakers whose symptoms or disease baselines
+                  present differently.
+                </p>
+                <p class="prose">
+                  Equitable healthcare AI also requires pragmatic engineering: offline-first tablets where cellular
+                  bandwidth drops, interfaces tuned for non-English scripts and voice notes, and low-cost edge hardware
+                  that avoids restricting modern triage purely to metropolitan centres.
+                </p>
+                <div class="chapter-callout">
+                  <strong>Evaluation Question:</strong> Ask every vendor to report subgroup performance across
+                  regional sites, age brackets, gender, and lower-end capture hardware—not merely a single aggregate
+                  headline accuracy figure.
+                </div>
+              </article>
+
+              <article class="editorial-chapter" id="chapter-abdm">
+                <p class="kicker">04. Standards &amp; Interoperability</p>
+                <h2>ABDM alignment and preventing clinical lock-in</h2>
+                <p class="prose">
+                  Fragmented, proprietary AI silos trap patient histories inside standalone vendor dashboards. Aligning
+                  hospital and public-health deployments with the Ayushman Bharat Digital Mission (ABDM) architecture
+                  and open clinical standards such as HL7 FHIR and DICOM protects continuity of care.
+                </p>
+                <p class="prose">
+                  Open interoperability ensures that a screening note captured at a Primary Health Centre can travel
+                  securely, with patient consent, to a district specialist or tertiary cancer board without manual
+                  re-entry or repeated diagnostic scans.
+                </p>
+              </article>
+            </div>
+
+            <aside class="editorial-rail" aria-label="Chapter navigation">
+              <div class="rail-box">
+                <h3>On This Page</h3>
+                <ul class="rail-nav">
+                  <li><a href="#chapter-dpdp" class="is-current">01. DPDP Act &amp; Consent</a></li>
+                  <li><a href="#chapter-icmr">02. ICMR Guidelines</a></li>
+                  <li><a href="#chapter-equity">03. Bias &amp; Rural Equity</a></li>
+                  <li><a href="#chapter-abdm">04. ABDM Interoperability</a></li>
+                  <li><a href="#checklist">05. Readiness Checklist</a></li>
+                  <li><a href="#accountability">06. Accountability Roles</a></li>
+                </ul>
+              </div>
+
+              <div class="rail-box">
+                <h3>Scope Note</h3>
+                <p class="rail-note">
+                  This hub provides educational governance guidance for institutional discussion and student inquiry.
+                  It does not constitute formal legal or regulatory certification.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Governance Readiness Checklist -->
+      <section class="section section-surface" id="checklist">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-copy">
+              <p class="kicker">Interactive Tool</p>
+              <h2 class="section-title">Deployment governance readiness checklist</h2>
+              <p>
+                Review twelve practical checkpoints across privacy, validation, equity, and interoperability. Progress
+                saves automatically in your browser’s local storage and prints cleanly as a meeting handout.
+              </p>
+            </div>
+            <span class="feedback-status" id="checklist-status" aria-live="polite"></span>
+          </div>
+
+          <div class="checklist-toolbar">
+            <div class="checklist-progress">
+              <strong id="checklist-total-label" class="tabular">0 of 12 checkpoints reviewed</strong>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="checklist-progress-fill"></div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
+              <div class="segmented-group" role="group" aria-label="Filter checklist items">
+                <button type="button" class="seg-btn" data-check-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="seg-btn" data-check-filter="pending" aria-pressed="false">Pending</button>
+                <button type="button" class="seg-btn" data-check-filter="done" aria-pressed="false">Checked</button>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="copy-checklist-btn">Copy Summary</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="print-checklist-btn">Print</button>
+              <button type="button" class="btn btn-quiet btn-sm" id="reset-checklist-btn">Reset</button>
+            </div>
+          </div>
+
+          <div class="checklist-grid">
+            <div class="checklist-domain" data-domain-card>
+              <div class="checklist-domain-head">
+                <h3>DPDP &amp; Consent</h3>
+                <span class="checklist-domain-count">0 / 3</span>
+              </div>
+              <ul class="checklist-items">
+                <li class="check-item">
+                  <label class="check-row">
+                    <input type="checkbox" data-check-id="dpdp-1" />
+                    <span>Plain-language consent notice available in the local patient language (audio or written).</span>
+                  </label>
+                </li>
+                <li class="check-item">
+                  <label class="check-row">
+                    <input type="checkbox" data-check-id="dpdp-2" />
+                    <span>Secondary dataset reuse or model retraining requires separate, explicit opt-in consent.</span>
+                  </label>
+                </li>
+                <li class="check-item">
+                  <label class="check-row">
+                    <input type="checkbox" data-check-id="dpdp-3" />
+                    <span>Defined retention period and deletion workflow documented for patient scans and audio logs.</span>
+                  </label>
+                </li>
+              </ul>
+            </div>
+
+            <div class="checklist-domain" data-domain-card>
+              <div class="checklist-domain-head">
+                <h3>Clinical Validation</h3>
+                <span class="checklist-domain-count">0 / 3</span>
+              </div>
+              <ul class="checklist-items">
+                <li class="check-item">
+                  <label class="check-row">
+                    <input type="checkbox" data-check-id="val-1" />
+                    <span>Model evaluated on local Indian patient cohorts reflecting actual target clinic prevalence.</span>
+                  </label>
+                </li>
+                <li class="check-item">
+                  <label class="check-row">
+                    <input type="checkbox" data-check-id="val-2" />
+                    <span>Low-quality or inconclusive inputs route directly to manual clinician inspection.</span>
+                  </label>
+                </li>
+                <li class="check-item">
+                  <label class="check-row">
+                    <input type="checkbox" data-check-id="val-3" />
+                    <span>Post-deployment accuracy drift audit scheduled at regular quarterly or semi-annual intervals.</span>
+                  </label>
+                </li>
+              </ul>
+            </div>
+
+            <div class="checklist-domain" data-domain-card>
+              <div class="checklist-domain-head">
+                <h3>Equity &amp; Access</h3>
+                <span class="checklist-domain-count">0 / 3</span>
+              </div>
+              <ul class="checklist-items">
+                <li class="check-item">
+                  <label class="check-row">
+                    <input type="checkbox" data-check-id="eq-1" />
+                    <span>Subgroup performance reviewed across gender, age groups, and rural vs. urban capture devices.</span>
+                  </label>
+                </li>
+                <li class="check-item">
+                  <label class="check-row">
+                    <input type="checkbox" data-check-id="eq-2" />
+                    <span>Graceful fallback workflow exists when internet connectivity or cloud APIs are unavailable.</span>
+                  </label>
+                </li>
+                <li class="check-item">
+                  <label class="check-row">
+                    <input type="checkbox" data-check-id="eq-3" />
+                    <span>Patients declining AI triage still receive full, timely standard-of-care evaluation.</span>
+                  </label>
+                </li>
+              </ul>
+            </div>
+
+            <div class="checklist-domain" data-domain-card>
+              <div class="checklist-domain-head">
+                <h3>ABDM &amp; Safety</h3>
+                <span class="checklist-domain-count">0 / 3</span>
+              </div>
+              <ul class="checklist-items">
+                <li class="check-item">
+                  <label class="check-row">
+                    <input type="checkbox" data-check-id="abdm-1" />
+                    <span>Structured outputs export cleanly in open formats (DICOM, HL7 FHIR) to avoid lock-in.</span>
+                  </label>
+                </li>
+                <li class="check-item">
+                  <label class="check-row">
+                    <input type="checkbox" data-check-id="abdm-2" />
+                    <span>Role-based access controls and immutable audit logs record who reviewed each alert.</span>
+                  </label>
+                </li>
+                <li class="check-item">
+                  <label class="check-row">
+                    <input type="checkbox" data-check-id="abdm-3" />
+                    <span>Named clinical lead accountable for suspending the tool if unsafe patterns emerge.</span>
+                  </label>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Accountability Accordion -->
+      <section class="section" id="accountability">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-copy">
+              <p class="kicker">Shared Accountability</p>
+              <h2 class="section-title">Who owns what in a clinical AI deployment</h2>
+              <p>Expand each stakeholder group to clarify governance responsibilities before live clinical rollout.</p>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" data-accordion-trigger aria-expanded="true" aria-controls="acc-clinicians">
+                <span>01. Treating Clinicians &amp; Specialists</span>
+                <span class="accordion-icon" aria-hidden="true">&minus;</span>
+              </button>
+              <div class="accordion-panel" id="acc-clinicians">
+                Retain independent diagnostic judgement, inspect original source scans or transcripts rather than
+                relying solely on summary scores, explain assistive tools in plain patient language, and escalate
+                suspected false positives or false negatives through hospital safety reporting channels.
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" data-accordion-trigger aria-expanded="false" aria-controls="acc-leadership">
+                <span>02. Hospital Administrators &amp; Ethics Committees</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-panel" id="acc-leadership" hidden>
+                Mandate local prospective validation before purchase, define clinical escalation protocols, oversee
+                data-sharing agreements under the DPDP Act 2023, fund staff training, and reserve authority to pause
+                any system whose real-world performance drifts below agreed clinical thresholds.
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" data-accordion-trigger aria-expanded="false" aria-controls="acc-developers">
+                <span>03. AI Developers &amp; Med-Tech Vendors</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-panel" id="acc-developers" hidden>
+                Publish transparent model cards stating training demographics, intended use, hardware constraints,
+                and known failure modes; support open interoperability standards; avoid silent unannounced model
+                updates; and provide accessible regional-language documentation.
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" data-accordion-trigger aria-expanded="false" aria-controls="acc-regulators">
+                <span>04. Public Health Agencies &amp; Regulators</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-panel" id="acc-regulators" hidden>
+                Maintain national standards for Software as a Medical Device (SaMD), foster shared de-identified
+                evaluation benchmarks reflecting Indian epidemiology, enforce patient privacy protections, and align
+                interoperability registries across public and private healthcare providers.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <div class="footer-brand">AI in Indian Healthcare Hub</div>
+            <p class="footer-summary">
+              An executive, non-commercial static reference mapping practical artificial intelligence deployments,
+              interactive matrix filters, and responsible clinical governance in India.
+            </p>
+          </div>
+
+          <div class="footer-links-grid">
+            <div class="footer-col">
+              <h3>Explore</h3>
+              <ul>
+                <li><a href="index.html">Overview</a></li>
+                <li><a href="use-cases.html">Use Cases Matrix</a></li>
+                <li><a href="ethics.html">Ethics &amp; Governance</a></li>
+                <li><a href="about.html">About &amp; Glossary</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h3>Quick Filters</h3>
+              <ul>
+                <li><a href="use-cases.html?modality=imaging#matrix-explorer">Medical Imaging</a></li>
+                <li><a href="use-cases.html?setting=phc#matrix-explorer">Primary &amp; Rural Care</a></li>
+                <li><a href="use-cases.html?stage=Scaled+in+India#matrix-explorer">Scaled Deployments</a></li>
+                <li><a href="ethics.html#checklist">Readiness Checklist</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-credit-lockup" aria-label="Equal project attribution">
+          <div class="footer-credit-entity">CMR School, Kundapally</div>
+          <div class="footer-credit-sep" aria-hidden="true"></div>
+          <div class="footer-credit-entity">
+            <a href="https://oroindia.com" rel="noopener noreferrer">Powered by Oroindia.com</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>AI in Indian Healthcare Hub &middot; Equal collaborative credit to CMR School, Kundapally and Oro.</span>
+          <span>Pure static HTML, CSS &amp; JavaScript edition</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

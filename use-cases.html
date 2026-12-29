@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Use Cases Matrix — AI in Indian Healthcare Hub</title>
+    <meta name="description" content="Interactive 4x4 matrix filter workbench exploring AI deployments across Indian primary care, tertiary hospitals, public health programs, and diagnostics. Equally credited to CMR School, Kundapally and Powered by Oroindia.com." />
+    <meta property="og:title" content="Use Cases Matrix — AI in Indian Healthcare Hub" />
+    <meta property="og:description" content="Filter clinical AI deployments in India by modality, care setting, maturity stage, and keyword, with side-by-side comparison." />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-wordmark" href="index.html">AI in Indian Healthcare Hub</a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="index.html">Overview</a>
+          <a class="nav-link" href="use-cases.html" aria-current="page">Use Cases</a>
+          <a class="nav-link" href="ethics.html">Ethics</a>
+          <a class="nav-link" href="about.html">About</a>
+        </nav>
+
+        <div class="header-action">
+          <a class="btn btn-primary btn-sm" href="#matrix-explorer">Jump to Matrix</a>
+          <button
+            type="button"
+            class="menu-toggle"
+            data-menu-toggle
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            aria-label="Toggle navigation menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav" class="mobile-nav" data-mobile-nav>
+        <div class="mobile-nav-inner">
+          <a href="index.html">Overview</a>
+          <a href="use-cases.html" aria-current="page">Use Cases</a>
+          <a href="ethics.html">Ethics</a>
+          <a href="about.html">About</a>
+          <a class="btn btn-primary mobile-cta" href="#matrix-explorer">Jump to Matrix</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="page-header">
+        <div class="container">
+          <div class="page-header-grid">
+            <div>
+              <p class="kicker">
+                <span>Interactive Repository</span>
+                <span class="sep">&middot;</span>
+                <span>14 Curated Initiatives</span>
+              </p>
+              <h1 class="page-title">Indian healthcare AI deployment matrix</h1>
+              <p class="lead" style="margin-top: 1rem;">
+                Slice deployments across AI modality and clinical care setting simultaneously, narrow by maturity
+                stage or keyword, open detailed executive briefs, and compare up to three cases side by side.
+              </p>
+            </div>
+            <p class="page-header-note">
+              Click any cell in the matrix to isolate that exact intersection, or click a row or column heading to
+              review an entire modality or care tier. Selection state stays synced in the page URL for easy sharing.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="matrix-workbench" id="matrix-explorer">
+        <div class="container">
+          <!-- Toolbar Controls -->
+          <div class="filter-toolbar">
+            <div class="filter-group">
+              <span class="filter-label" id="stage-group-label">Maturity Stage</span>
+              <div class="segmented-group" role="group" aria-labelledby="stage-group-label">
+                <button type="button" class="seg-btn" data-stage-filter="all" aria-pressed="true">All Stages</button>
+                <button type="button" class="seg-btn" data-stage-filter="Scaled in India" aria-pressed="false">Scaled in India</button>
+                <button type="button" class="seg-btn" data-stage-filter="Clinical Pilot" aria-pressed="false">Clinical Pilot</button>
+                <button type="button" class="seg-btn" data-stage-filter="Research Validation" aria-pressed="false">Research Validation</button>
+              </div>
+            </div>
+
+            <div class="search-controls">
+              <div class="filter-group">
+                <label class="filter-label" for="case-search">Keyword Search</label>
+                <input
+                  id="case-search"
+                  class="search-field"
+                  type="search"
+                  placeholder="Search TB, ECG, Telugu, stroke..."
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="filter-group">
+                <span class="filter-label" id="view-group-label">Results View</span>
+                <div class="segmented-group" role="group" aria-labelledby="view-group-label">
+                  <button type="button" class="seg-btn" data-view-toggle="cards" aria-pressed="true">Card Grid</button>
+                  <button type="button" class="seg-btn" data-view-toggle="table" aria-pressed="false">Index Table</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 4x4 Matrix Filter Grid -->
+          <div class="matrix-wrap">
+            <table class="matrix-grid" aria-label="Interactive 4 by 4 matrix filter">
+              <thead>
+                <tr>
+                  <th class="matrix-corner" scope="col">
+                    AI Modality (rows)<br />&times; Care Setting (columns)
+                  </th>
+                  <th class="matrix-col-head" scope="col">
+                    <button type="button" class="matrix-axis-btn" data-matrix-col="phc" aria-pressed="false">
+                      <span>Primary &amp; Rural (PHC)</span>
+                      <small>0 cases</small>
+                    </button>
+                  </th>
+                  <th class="matrix-col-head" scope="col">
+                    <button type="button" class="matrix-axis-btn" data-matrix-col="tertiary" aria-pressed="false">
+                      <span>Tertiary Hospitals</span>
+                      <small>0 cases</small>
+                    </button>
+                  </th>
+                  <th class="matrix-col-head" scope="col">
+                    <button type="button" class="matrix-axis-btn" data-matrix-col="public" aria-pressed="false">
+                      <span>Public Health Programs</span>
+                      <small>0 cases</small>
+                    </button>
+                  </th>
+                  <th class="matrix-col-head" scope="col">
+                    <button type="button" class="matrix-axis-btn" data-matrix-col="labs" aria-pressed="false">
+                      <span>Diagnostics &amp; Labs</span>
+                      <small>0 cases</small>
+                    </button>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="matrix-body"></tbody>
+            </table>
+          </div>
+
+          <div class="matrix-legend">
+            <div class="matrix-legend-swatches">
+              <span class="swatch-item"><span class="swatch swatch-0" aria-hidden="true"></span>0 matching cases</span>
+              <span class="swatch-item"><span class="swatch swatch-1" aria-hidden="true"></span>1 matching case</span>
+              <span class="swatch-item"><span class="swatch swatch-2" aria-hidden="true"></span>2+ matching cases</span>
+            </div>
+            <span>Click an active cell or header again to clear that axis</span>
+          </div>
+
+          <!-- Active Filter Summary Strip -->
+          <div class="active-filter-bar" aria-live="polite">
+            <p class="active-filter-summary" id="filter-summary">Showing <strong>14</strong> of <strong>14</strong> curated deployments</p>
+            <div class="active-filter-actions">
+              <button type="button" class="btn btn-quiet btn-sm" id="clear-filters-btn" hidden>Clear All Filters</button>
+            </div>
+          </div>
+
+          <!-- Filtered Results Container -->
+          <div id="cases-results"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Side-by-Side Comparison Tray -->
+    <div id="compare-tray" class="compare-tray" hidden role="region" aria-label="Deployment comparison tray">
+      <div class="compare-tray-text">
+        <strong id="compare-count">0</strong> of 3 deployments selected for comparison.
+        <span id="compare-tray-note" style="display:block;font-size:0.78rem;color:var(--inverse-muted);margin-top:0.15rem">
+          Select at least 2 cases to compare side by side.
+        </span>
+      </div>
+      <div class="compare-tray-actions">
+        <button type="button" class="btn btn-quiet btn-sm" id="clear-compare-btn">Clear</button>
+        <button type="button" class="btn btn-primary btn-sm" id="open-compare-btn" disabled>Compare Selected</button>
+      </div>
+    </div>
+
+    <!-- Executive Brief Modal -->
+    <div id="brief-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="brief-modal-title">
+      <div class="modal-dialog" id="brief-modal-content"></div>
+    </div>
+
+    <!-- Side-by-Side Comparison Modal -->
+    <div id="compare-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
+      <div class="modal-dialog modal-dialog-wide" id="compare-modal-content"></div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <div class="footer-brand">AI in Indian Healthcare Hub</div>
+            <p class="footer-summary">
+              An executive, non-commercial static reference mapping practical artificial intelligence deployments,
+              interactive matrix filters, and responsible clinical governance in India.
+            </p>
+          </div>
+
+          <div class="footer-links-grid">
+            <div class="footer-col">
+              <h3>Explore</h3>
+              <ul>
+                <li><a href="index.html">Overview</a></li>
+                <li><a href="use-cases.html">Use Cases Matrix</a></li>
+                <li><a href="ethics.html">Ethics &amp; Governance</a></li>
+                <li><a href="about.html">About &amp; Glossary</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h3>Quick Filters</h3>
+              <ul>
+                <li><a href="use-cases.html?modality=imaging#matrix-explorer">Medical Imaging</a></li>
+                <li><a href="use-cases.html?setting=phc#matrix-explorer">Primary &amp; Rural Care</a></li>
+                <li><a href="use-cases.html?stage=Scaled+in+India#matrix-explorer">Scaled Deployments</a></li>
+                <li><a href="ethics.html#checklist">Readiness Checklist</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-credit-lockup" aria-label="Equal project attribution">
+          <div class="footer-credit-entity">CMR School, Kundapally</div>
+          <div class="footer-credit-sep" aria-hidden="true"></div>
+          <div class="footer-credit-entity">
+            <a href="https://oroindia.com" rel="noopener noreferrer">Powered by Oroindia.com</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>AI in Indian Healthcare Hub &middot; Equal collaborative credit to CMR School, Kundapally and Oro.</span>
+          <span>Pure static HTML, CSS &amp; JavaScript edition</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
